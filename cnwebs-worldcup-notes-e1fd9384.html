@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026世界杯 · 全球足球盛典专题</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background-color: #f5f3ef;
+            color: #1e1e1e;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ——— 深色头图 ——— */
+        .hero {
+            background: linear-gradient(145deg, #0a1a2b 0%, #0f2a3f 60%, #1b3d57 100%);
+            color: #f0ede8;
+            padding: 4rem 1.5rem 3.2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -40%;
+            right: -10%;
+            width: 380px;
+            height: 380px;
+            background: radial-gradient(circle, rgba(255, 193, 7, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero h1 span {
+            color: #fad04e;
+        }
+
+        .hero .sub {
+            font-size: 1.15rem;
+            font-weight: 350;
+            opacity: 0.8;
+            max-width: 640px;
+            margin: 0.5rem auto 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1rem;
+        }
+
+        /* ——— 正文区 ——— */
+        .content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2.8rem 1.5rem 3.5rem;
+        }
+
+        .intro-block {
+            margin-bottom: 2.8rem;
+        }
+
+        .intro-block h2 {
+            font-size: 1.65rem;
+            font-weight: 500;
+            border-left: 5px solid #c73b2b;
+            padding-left: 1rem;
+            margin-bottom: 0.9rem;
+            color: #0f2a3f;
+        }
+
+        .intro-block p {
+            margin-bottom: 1.2rem;
+            font-size: 1.05rem;
+        }
+
+        .intro-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        .accent-link {
+            color: #c73b2b;
+            font-weight: 500;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .accent-link:hover {
+            border-bottom-color: #c73b2b;
+            color: #a02f1f;
+        }
+
+        /* ——— 卡片/特点区域 ——— */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 2.5rem 0 3rem;
+        }
+
+        .feature-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 1.6rem 1.4rem;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.03), 0 2px 6px rgba(0,0,0,0.02);
+            border: 1px solid #eae6df;
+            transition: transform 0.15s, box-shadow 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.06);
+        }
+
+        .feature-card h3 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #0f2a3f;
+            margin-bottom: 0.4rem;
+        }
+
+        .feature-card p {
+            font-size: 0.98rem;
+            color: #3d3d3d;
+        }
+
+        /* ——— FAQ 摘要 ——— */
+        .faq-mini {
+            background: #eae6df;
+            border-radius: 20px;
+            padding: 1.8rem 1.8rem 1.6rem;
+            margin: 2rem 0 2.2rem;
+        }
+
+        .faq-mini h3 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #0f2a3f;
+            margin-bottom: 0.6rem;
+        }
+
+        .faq-mini details {
+            margin-bottom: 0.6rem;
+            border-bottom: 1px solid #d4cfc6;
+            padding-bottom: 0.5rem;
+        }
+
+        .faq-mini details:last-of-type {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .faq-mini summary {
+            font-weight: 480;
+            cursor: pointer;
+            color: #1e1e1e;
+            padding: 0.2rem 0;
+        }
+
+        .faq-mini summary::-webkit-details-marker {
+            color: #c73b2b;
+        }
+
+        .faq-mini details p {
+            margin-top: 0.3rem;
+            padding-left: 0.5rem;
+            color: #2e2e2e;
+            font-size: 0.96rem;
+        }
+
+        /* ——— 页尾 ——— */
+        .footer-note {
+            border-top: 1px solid #d4cfc6;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #4f4f4f;
+        }
+
+        .footer-note a {
+            color: #c73b2b;
+            font-weight: 500;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .footer-note a:hover {
+            border-bottom-color: #c73b2b;
+        }
+
+        /* ——— 响应式 ——— */
+        @media (max-width: 680px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero .sub {
+                font-size: 1rem;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+
+            .content {
+                padding: 2rem 1.2rem 2.8rem;
+            }
+
+            .intro-block h2 {
+                font-size: 1.4rem;
+            }
+
+            .faq-mini {
+                padding: 1.4rem;
+            }
+        }
+
+        @media (max-width: 440px) {
+            .hero {
+                padding: 2.8rem 1rem 2.4rem;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 深色头图 hero -->
+<header class="hero">
+    <h1>逐鹿·<span>2026</span>世界杯</h1>
+    <p class="sub">赛事信息 · 球队追踪 · 场馆动态 · 深度专题</p>
+</header>
+
+<!-- 正文区 -->
+<main class="content">
+
+    <!-- 第一段：网站用途快速识别 -->
+    <section class="intro-block">
+        <h2>关于这个平台</h2>
+        <p>
+            <strong>cnwebs-worldcup.com</strong> 是一个围绕 <a href="https://cnwebs-worldcup.com" class="accent-link">2026世界杯</a> 展开的资讯与数据聚合站。如果你希望快速了解下一届世界杯的赛制变化、参赛名额分配、主办城市进展以及各国预选赛动态，这个站点能帮你节省大量信息筛选时间。内容以中文编译与整理为主，兼顾深度分析与简明快讯。
+        </p>
+        <p>
+            不同于泛体育门户的碎片化报道，这里的每一篇内容都聚焦于世界杯本身——从抽签规则到场馆容量，从种子队形势到新军巡礼，力求让关注 <a href="https://cnwebs-worldcup.com" class="accent-link">2026世界杯</a> 的用户在几分钟内建立完整认知框架。
+        </p>
+    </section>
+
+    <!-- 第二段：背景说明 + 特点卡片 -->
+    <section class="intro-block">
+        <h2>为什么值得关注</h2>
+        <p>
+            2026 年世界杯将是扩军至 48 支球队后的第一届，北美三国（美国、加拿大、墨西哥）联合主办。赛制、赛程、球队分布均有显著变化，信息复杂度远高于往届。本站梳理了官方发布与可靠信源，并持续更新。
+        </p>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>赛制解析</h3>
+                <p>48 队分 12 组，小组前两名及 8 个成绩最好的第三名晋级 32 强，淘汰赛轮次增至 7 轮。</p>
+            </div>
+            <div class="feature-card">
+                <h3>主办城市</h3>
+                <p>16 个承办城市横跨北美大陆，从温哥华到墨西哥城，从洛杉矶到多伦多，场馆容量与交通指南持续更新。</p>
+            </div>
+            <div class="feature-card">
+                <h3>预选赛动态</h3>
+                <p>六大洲预选赛已陆续开打。本站整理各赛区出线名额、积分形势以及关键赛程。</p>
+            </div>
+            <div class="feature-card">
+                <h3>球队档案</h3>
+                <p>热门球队、潜在黑马、新军介绍，附带历史战绩与当前阵容框架分析。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 第三段：FAQ 摘要 + 更深入的背景 -->
+    <section class="intro-block">
+        <h2>常见疑问与背景</h2>
+        <div class="faq-mini">
+            <h3>快速了解 2026 世界杯</h3>
+            <details>
+                <summary>比赛时间与地点？</summary>
+                <p>2026 年 6 月至 7 月，在美国、加拿大、墨西哥三国的 16 座城市举行。决赛将于 7 月 19 日在大都会体育场（纽约/新泽西）上演。</p>
+            </details>
+            <details>
+                <summary>中国队有希望晋级吗？</summary>
+                <p>亚洲区共有 8.5 个名额（含附加赛）。预选赛已进入第二阶段，国足目前保留出线可能性，本站会实时跟踪亚洲区形势。</p>
+            </details>
+            <details>
+                <summary>扩军后比赛质量会下降吗？</summary>
+                <p>国际足联表示将通过更均衡的分档和赛制设计保持竞争性。从已结束的预选赛来看，部分新军展现了不错的技术水平。</p>
+            </details>
+            <details>
+                <summary>本站信息更新频率？</summary>
+                <p>重大节点（抽签、赛程发布、预选赛关键轮次）即时更新，日常保持每周 2–3 篇深度内容与数据同步。</p>
+            </details>
+        </div>
+        <p>
+            无论你是资深球迷还是刚准备关注 <a href="https://cnwebs-worldcup.com" class="accent-link">2026世界杯</a> 的旁观者，这个页面所代表的站点都试图为你提供直接、可靠、结构化的信息。没有弹窗广告，没有冗杂推荐，只有足球与事实。
+        </p>
+    </section>
+
+    <!-- 页尾访问提示 -->
+    <div class="footer-note">
+        <p>© 专题呈现 · 聚焦 <a href="https://cnwebs-worldcup.com">2026世界杯</a> 的全部内容均来自公开信源与整理分析，仅供参考。</p>
+    </div>
+
+</main>
+
+</body>
+</html>
