@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>壹号娱乐 · 产品介绍页</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #faf9f7;
+            color: #1e1e1e;
+            line-height: 1.7;
+            padding: 2.5rem 1.5rem 4rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .page {
+            max-width: 680px;
+            width: 100%;
+        }
+
+        /* 极简留白 hero */
+        .hero {
+            padding: 3.5rem 0 1.8rem;
+            border-bottom: 1px solid #e3e0da;
+        }
+
+        .hero h1 {
+            font-weight: 450;
+            font-size: 2.5rem;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            color: #141312;
+        }
+
+        .hero p {
+            margin-top: 1.2rem;
+            font-size: 1.05rem;
+            color: #4f4d4a;
+            max-width: 580px;
+        }
+
+        /* 正文区域 */
+        section {
+            margin-top: 3.2rem;
+        }
+
+        h2 {
+            font-weight: 420;
+            font-size: 1.5rem;
+            margin-bottom: 0.9rem;
+            color: #2a2826;
+            letter-spacing: -0.01em;
+        }
+
+        h3 {
+            font-weight: 400;
+            font-size: 1.15rem;
+            margin: 1.8rem 0 0.5rem;
+            color: #363432;
+        }
+
+        p {
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+            color: #3b3a38;
+        }
+
+        .intro-text .highlight {
+            background: #f0ede8;
+            padding: 0.1rem 0.3rem;
+            border-radius: 2px;
+        }
+
+        /* 卡片 —— 干净、浅灰、无阴影 */
+        .card-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin: 1.8rem 0;
+        }
+
+        .card-item {
+            background: #f3f1ed;
+            padding: 1rem 1.4rem;
+            border-radius: 8px;
+            border-left: 3px solid #cbc6be;
+            transition: background 0.2s;
+        }
+
+        .card-item strong {
+            display: block;
+            font-weight: 500;
+            font-size: 1.05rem;
+            margin-bottom: 0.25rem;
+            color: #1f1d1b;
+        }
+
+        .card-item p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: #4d4b48;
+        }
+
+        /* 使用场景列表 */
+        .scene-list {
+            list-style: none;
+            margin: 1.5rem 0 1rem;
+        }
+
+        .scene-list li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.4rem;
+            position: relative;
+        }
+
+        .scene-list li::before {
+            content: "·";
+            position: absolute;
+            left: 0.3rem;
+            color: #94908a;
+            font-weight: 500;
+        }
+
+        /* FAQ 摘要 */
+        .faq-block {
+            background: #f3f1ed;
+            border-radius: 10px;
+            padding: 1.4rem 1.6rem 1.2rem;
+            margin: 2.2rem 0 1.8rem;
+        }
+
+        .faq-block dt {
+            font-weight: 470;
+            margin: 0.8rem 0 0.25rem;
+            color: #1f1d1b;
+        }
+
+        .faq-block dd {
+            margin-left: 0;
+            font-size: 0.95rem;
+            color: #4e4b47;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px dashed #dad6cf;
+        }
+
+        .faq-block dd:last-of-type {
+            border-bottom: none;
+        }
+
+        /* 链接嵌入自然，不额外添加文案 */
+        a {
+            color: #2d5e6b;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+            text-decoration-thickness: 1px;
+            transition: color 0.2s, text-decoration-color 0.2s;
+        }
+
+        a:hover {
+            color: #1a3e47;
+            text-decoration-color: #1a3e47;
+        }
+
+        .extra-note {
+            font-size: 0.92rem;
+            color: #6b6762;
+            margin-top: 2.8rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid #e3e0da;
+        }
+
+        /* 响应式 */
+        @media (max-width: 480px) {
+            body { padding: 1.8rem 1rem 3rem; }
+            .hero h1 { font-size: 2rem; }
+            .card-item { padding: 0.8rem 1rem; }
+            .faq-block { padding: 1rem 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- hero -->
+    <div class="hero">
+        <h1>壹号娱乐 · 产品说明</h1>
+        <p>一个围绕数字内容与轻互动体验展开的平台。下文从功能亮点、适用场景及常规访问须知几个角度做简要梳理，帮助您快速了解它所提供的服务方向。</p>
+    </div>
+
+    <!-- 摘要式介绍 -->
+    <section class="intro-text">
+        <p><span class="highlight">壹号娱乐</span> 并非一个泛娱乐聚合，而是更倾向于内容发现与整合：它为用户提供主题式的信息流、轻工具以及社区化互动模块。产品设计偏向简洁，没有过度繁复的装饰，主要围绕“内容 + 轻交互”这条主线展开。</p>
+        <p>从产品形态来看，它适合对资讯、话题讨论或特定兴趣领域有持续关注需求的用户。您可以将它视为一个日常可浏览、可参与讨论的线上空间。</p>
+    </section>
+
+    <!-- 亮点卡片 -->
+    <section>
+        <h2>几个值得注意的特征</h2>
+        <div class="card-grid">
+            <div class="card-item">
+                <strong>主题化内容结构</strong>
+                <p>内容按兴趣主题分类，而非单纯按时间线排列。每个主题下都有较为明确的讨论边界，便于快速定位自己关心的领域。</p>
+            </div>
+            <div class="card-item">
+                <strong>低打扰浏览</strong>
+                <p>页面没有频繁弹窗或强制推送，用户可以按照自己的节奏翻阅和选择。这种克制的交互设计，降低了信息过载感。</p>
+            </div>
+            <div class="card-item">
+                <strong>轻量互动组件</strong>
+                <p>平台内置简单的投票、评分或短评功能，不追求复杂的社交链。这些组件仅作为内容延伸，保持整体清爽。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 使用建议 / 场景 -->
+    <section>
+        <h2>适合的场景与方式</h2>
+        <ul class="scene-list">
+            <li>日常碎片时间浏览主题资讯，替代无序刷信息流。</li>
+            <li>参与特定话题下的讨论，或查看他人对同一内容的看法。</li>
+            <li>使用内置的整理/标记功能，对感兴趣的内容做简单收藏或备注。</li>
+            <li>作为轻量级兴趣社区，与同好保持松散但有主题的交流。</li>
+        </ul>
+        <p>需要说明的是，<a href="https://app-oneentertainment.com">壹号娱乐</a> 并不试图取代大型社交平台，它的定位更接近一个安静、有边界的数字角落。如果您恰好喜欢这种节奏，或许会愿意多停留一会。</p>
+    </section>
+
+    <!-- FAQ 摘要（克制、真实） -->
+    <section>
+        <h2>常见疑问摘要</h2>
+        <dl class="faq-block">
+            <dt>是否需要注册才能使用？</dt>
+            <dd>部分浏览功能无需注册即可访问，但参与评论或使用收藏类工具需创建账号。注册流程较简单，仅收集必要信息。</dd>
+
+            <dt>内容来源是哪里？</dt>
+            <dd>平台内容以用户分享、编辑推荐及合作源整合为主。不保证每条内容均经过深度审核，但会标注出处或发布者。</dd>
+
+            <dt>是否支持自定义内容偏好？</dt>
+            <dd>目前提供基础的主题关注与屏蔽功能，更细粒度的个性化设置仍在完善中。当前版本已能覆盖大部分常用需求。</dd>
+
+            <dt>移动端体验如何？</dt>
+            <dd>页面已针对手机浏览器做了响应式适配，布局和字体大小会自动调整。没有独立 App，通过浏览器访问即可获得一致体验。</dd>
+        </dl>
+    </section>
+
+    <!-- 可信但克制的访问说明 -->
+    <section>
+        <h2>关于访问与使用</h2>
+        <p>平台采用常规 HTTPS 加密传输，账号信息存储于服务器端。用户生成的内容会按照社区指引进行管理，您可以在页面底部找到服务条款及隐私政策链接（具体文本以站内公布为准）。</p>
+        <p>建议使用最新版 Chrome、Safari 或 Firefox 浏览器访问，以获得最佳显示效果。如遇到加载缓慢或功能异常，可尝试清除浏览器缓存或稍后重试。</p>
+        <p>如果您希望直接探索平台，可以通过上方链接进入 <a href="https://app-oneentertainment.com">壹号娱乐</a>。首次访问时不妨先浏览几个主题，再决定是否注册。</p>
+    </section>
+
+    <!-- 极简脚注 -->
+    <div class="extra-note">
+        <p>本页面仅作为产品介绍参考，所有描述基于公开可感知的功能。具体服务以实际页面呈现为准。</p>
+    </div>
+
+</div>
+</body>
+</html>
